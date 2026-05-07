@@ -1,22 +1,30 @@
 ---
 name: context-navigator
-description: Navigate large Markdown workspaces through hierarchical indexes and progressive disclosure. Use when Codex needs to understand a repository, Obsidian vault, docs folder, decision log, personal knowledge base, or project workspace without recursively reading every Markdown file; when a user asks what materials exist for a topic; when tracing architecture or historical decisions; when creating or reviewing workspace/domain INDEX.md files; or when an indexed documentation system is missing, stale, or growing messy.
+description: Bootstrap, navigate, and maintain index systems for large Markdown workspaces through hierarchical indexes and progressive disclosure. Use when Codex needs to create a root CONTEXT.md or domain INDEX.md files for a repository, Obsidian vault, docs folder, decision log, personal knowledge base, or project workspace; when a user asks to organize folders for AI readability; when understanding materials without recursively reading every Markdown file; when tracing architecture or historical decisions; when creating or reviewing workspace/domain indexes; or when an indexed documentation system is missing, stale, or growing messy.
 ---
 
 # Context Navigator
 
-Context Navigator is a reading discipline for Markdown workspaces. Read the map first, follow the nearest index, then open only the full documents needed to answer the user's task.
+Context Navigator is an index system skill for Markdown workspaces. It can create a lightweight map for a messy folder, read an existing map without wasting context, and keep indexes current as the workspace grows.
 
-The core promise: leave a traceable reading path while protecting the context window.
+The core promise: make folders AI-readable without turning every task into a recursive scan.
 
 ## Workflow
 
-1. Classify the request.
-2. Locate the smallest relevant entry point.
-3. Read indexes before body documents.
-4. Open 1-3 relevant full documents.
-5. Expand only when the evidence is insufficient.
-6. Report what was read and what was intentionally left unread.
+1. Choose a mode: Navigate, Bootstrap, or Maintain.
+2. Locate the smallest relevant workspace scope.
+3. Prefer existing entry files before reading body documents.
+4. Open or inspect only enough files to understand durable structure.
+5. Create or update indexes only for important long-term folders.
+6. Report what was created, read, skipped, and left as a gap.
+
+## Modes
+
+| Mode | Use when | Primary action |
+|---|---|---|
+| Navigate | Indexes already exist and the user asks a question | Read indexes, then 1-3 relevant body files |
+| Bootstrap | The user asks to organize a workspace, create indexes, or make folders AI-readable | Create a root map and key domain indexes |
+| Maintain | Files moved, docs grew, or indexes became stale | Update the nearest index instead of rebuilding everything |
 
 ## Request Types
 
@@ -25,7 +33,8 @@ The core promise: leave a traceable reading path while protecting the context wi
 | User names one exact file | Read that file directly |
 | User asks about a topic, directory, project, or knowledge area | Start from the nearest workspace or domain index |
 | User asks why something was decided | Start from the decision index, then read the linked decision record |
-| No index exists | List only the current directory one level deep, choose the most relevant 1-3 files, and report the index gap |
+| User asks to bootstrap or organize indexes | Read `references/bootstrap-workflow.md`, then create the smallest useful index system |
+| No index exists during ordinary navigation | List only the current directory one level deep, choose the most relevant 1-3 files, and report the index gap |
 | User explicitly asks for a full audit | State that this bypasses progressive disclosure, then follow the user's instruction |
 
 ## Index Priority
@@ -49,6 +58,18 @@ If several entry points exist, pick the one that most directly matches the user'
 3. Read those files in full.
 4. If the answer is still under-supported, continue one level along the indexes.
 5. Stop once the user-facing answer has enough evidence.
+
+## Bootstrap Protocol
+
+When asked to create an index system, read `references/bootstrap-workflow.md` and `references/index-template.md`.
+
+Default outputs:
+
+- root `CONTEXT.md` for a workspace-level map, unless a root `README.md` or `INDEX.md` is clearly the better entry point
+- `INDEX.md` for durable domains, docs folders, decision logs, or recurring note/report folders
+- a final report listing created indexes, skipped folders, and remaining gaps
+
+Do not index everything. Skip dependency folders, build outputs, generated exports, hidden internals, caches, temporary folders, and archives unless the user explicitly includes them.
 
 ## Report Format
 
@@ -87,6 +108,7 @@ When asked to create or review indexes, read `references/index-template.md`. A d
 
 | Need | Read |
 |---|---|
+| Bootstrap a new index system | `references/bootstrap-workflow.md` and `references/index-template.md` |
 | Create or review an index | `references/index-template.md` |
 | Validate reading behavior during a task | `references/navigation-checklist.md` |
 | Keep an indexed workspace healthy over time | `references/maintenance-rules.md` |

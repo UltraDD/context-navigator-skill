@@ -1,4 +1,4 @@
 interface:
   display_name: "Context Navigator"
-  short_description: "Navigate Markdown workspaces through indexes"
-  default_prompt: "Use $context-navigator to map this Markdown workspace without scanning everything."
+  short_description: "Bootstrap and navigate Markdown indexes"
+  default_prompt: "Use $context-navigator to bootstrap an index system for this Markdown workspace."
