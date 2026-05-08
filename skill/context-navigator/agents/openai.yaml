@@ -1,4 +1,4 @@
 interface:
   display_name: "Context Navigator"
-  short_description: "Bootstrap and navigate Markdown indexes"
-  default_prompt: "Use $context-navigator to bootstrap an index system for this Markdown workspace."
+  short_description: "Bootstrap, maintain, and validate Markdown indexes"
+  default_prompt: "Use $context-navigator to propose a plan for bootstrapping an index system for this Markdown workspace."

@@ -1,6 +1,13 @@
+---
+index_schema: context-navigator/v1
+updated: 2026-05-08
+scope: notes
+kind: notes
+---
+
 # Notes Index
 
-> Updated: 2026-05-07. Research and working notes for the minimal workspace.
+> Updated: 2026-05-08. Research and working notes for the minimal workspace.
 
 ## Read First
 
@@ -28,3 +35,9 @@ Do not use this index for:
 ## Current Gaps
 
 - `research/` has only one note. Add `research/INDEX.md` only if it grows.
+
+## Maintenance Rules
+
+- Update this index when durable notes are added, moved, or archived.
+- Add `research/INDEX.md` only after the research folder has several durable notes.
+- Do not route current app facts through research notes.

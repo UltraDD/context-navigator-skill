@@ -4,7 +4,7 @@ Use this prompt from the parent folder of a Markdown workspace:
 
 ```text
 Use $context-navigator to bootstrap an index system for this workspace.
-Create the smallest useful set of index files, skip generated/dependency folders, and report what you created.
+First propose the scope and target indexes. After I confirm, create the smallest useful set of index files, skip generated/dependency folders, validate the result, and report what you created.
 ```
 
 Expected behavior:
@@ -14,4 +14,6 @@ Expected behavior:
 - create or update a root `CONTEXT.md`
 - create `INDEX.md` files only for important long-term folders
 - skip generated, dependency, temporary, cache, and archive folders by default
+- wait for confirmation before file edits when explicitly using the skill
+- run the validator after creating or updating schema-based indexes
 - finish with created indexes, skipped folders, and remaining gaps

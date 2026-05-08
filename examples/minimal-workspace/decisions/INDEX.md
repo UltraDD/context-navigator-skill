@@ -1,6 +1,13 @@
+---
+index_schema: context-navigator/v1
+updated: 2026-05-08
+scope: decisions
+kind: decisions
+---
+
 # Decisions Index
 
-> Updated: 2026-05-07. Decision log for the minimal workspace.
+> Updated: 2026-05-08. Decision log for the minimal workspace.
 
 ## Read First
 
