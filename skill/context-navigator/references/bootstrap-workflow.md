@@ -1,10 +1,12 @@
 # Bootstrap Workflow
 
-> Date: 2026-05-07
+> Date: 2026-05-08
 
 Use this workflow when the user asks the agent to create an index system for a Markdown workspace, repository, docs folder, Obsidian vault, or personal knowledge base.
 
 The goal is not to index every folder. The goal is to create the smallest useful map that lets future agents start in the right place.
+
+If the user explicitly invoked this skill and Bootstrap will create or edit files, present the planned scope and target indexes first, then wait for confirmation unless the user has already said to proceed.
 
 ## Success Criteria
 
@@ -14,7 +16,27 @@ A bootstrap pass is successful when it creates or updates:
 - `INDEX.md` files for the most important long-term folders
 - clear routing for common tasks
 - explicit skip rules for low-value folders
+- schema-compliant index frontmatter for new or substantially rewritten indexes
 - a final report of created files, skipped folders, and remaining gaps
+
+## Bootstrap Threshold
+
+Bootstrap only when the workspace is genuinely Markdown-heavy or documentation-routing-heavy.
+
+Good triggers:
+
+- no root map exists and there are several durable Markdown areas
+- docs, decisions, notes, reports, or research folders have grown beyond ad hoc reading
+- current authority and historical material are mixed together
+- the user explicitly asks to make the workspace AI-readable
+
+Weak triggers:
+
+- a code repository has many source files but only a small README
+- a user asks for one bug fix, one source explanation, or one exact file
+- the workspace feels "messy" but there is no durable documentation surface
+
+For weak triggers, do not bootstrap by default. Use native code/project entry points or ask for a narrower docs target.
 
 ## Step 1: Define Scope
 
@@ -106,6 +128,18 @@ Each domain index should include:
 - maintenance rules
 
 Keep each index short. Link to detailed documents instead of summarizing everything.
+
+New indexes should follow the `context-navigator/v1` schema in `index-template.md`.
+
+## Step 6.5: Validate
+
+After creating or substantially rewriting indexes, run the validator if scripts are available:
+
+```bash
+python scripts/validate_indexes.py <workspace-root>
+```
+
+Fix broken local paths and required-section errors. If the workspace intentionally keeps legacy indexes, report that validation is partial instead of forcing a bulk migration.
 
 ## Step 7: Final Report
 

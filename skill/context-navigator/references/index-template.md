@@ -1,14 +1,59 @@
 # Index Template
 
-> Date: 2026-05-07
+> Date: 2026-05-08
 
 Use this template when creating or reviewing a durable Markdown index for a workspace, domain, project, docs folder, decision log, or recurring document series.
 
 An index is a routing surface, not a second copy of every document. Keep it short enough that an agent can read it first on every relevant task.
 
+New or substantially rewritten indexes should use the `context-navigator/v1` schema. Existing legacy indexes can be kept as-is until they are next maintained, but validation will be stronger after migration.
+
+## Schema
+
+Required frontmatter:
+
+```yaml
+---
+index_schema: context-navigator/v1
+updated: YYYY-MM-DD
+scope: short-human-readable-scope
+kind: root | domain | project | docs | decisions | notes | research | archive
+---
+```
+
+Required body sections:
+
+| Section | Purpose |
+|---|---|
+| `## Read First` | Decides when this index is and is not the right entry |
+| `## Authority Sources` | Names current source-of-truth paths |
+| `## Task Routing` | Routes common user intents to first reads and follow-up reads |
+| `## Maintenance Rules` | Tells future agents when and how to update the index |
+
+Recommended body sections:
+
+| Section | Purpose |
+|---|---|
+| `## Overview` | Short scope description |
+| `## Directory Layout` | Stable slot/path rules when the folder has structure |
+| `## Current Gaps` | Missing indexes, deferred cleanup, or intentional omissions |
+
+Validate schema and local links with:
+
+```bash
+python scripts/validate_indexes.py <workspace-root>
+```
+
 ## Template
 
 ```markdown
+---
+index_schema: context-navigator/v1
+updated: YYYY-MM-DD
+scope: {scope}
+kind: {root | domain | project | docs | decisions | notes | research | archive}
+---
+
 # {Scope} Index
 
 > Updated: YYYY-MM-DD. One sentence describing what this index covers.
@@ -85,3 +130,10 @@ An index is healthy when another agent can answer these questions after reading 
 - Which files are historical or low priority?
 - Where should a common task begin?
 - What known gaps should not trigger a full recursive scan?
+
+## Validation Notes
+
+- Prefer real paths in backticks, for example `docs/architecture.md`, when a file or directory should exist now.
+- Avoid backtick-wrapping hypothetical future paths in Task Routing; put future work under Current Gaps instead.
+- External URLs and anchor links are outside the local-link validator.
+- A failing validator is not a reason to recursively scan the workspace. Fix the nearest broken route or report the gap.

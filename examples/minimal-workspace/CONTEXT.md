@@ -1,6 +1,13 @@
+---
+index_schema: context-navigator/v1
+updated: 2026-05-08
+scope: minimal-workspace
+kind: root
+---
+
 # Minimal Workspace Context Map
 
-> Updated: 2026-05-07. This toy workspace demonstrates Context Navigator on a small Markdown knowledge base.
+> Updated: 2026-05-08. This toy workspace demonstrates Context Navigator on a small Markdown knowledge base.
 
 ## Read First
 
@@ -38,3 +45,9 @@ This workspace contains one toy app, one decision log, and one notes area. The g
 
 - This example has no archive or raw data areas because they are not needed.
 - `notes/research/` has only one file, so it does not need a child index yet.
+
+## Maintenance Rules
+
+- Update this map when a new top-level durable area is added.
+- Keep this file focused on routing; put local details in child indexes.
+- Run `skill/context-navigator/scripts/validate_indexes.py examples/minimal-workspace` after index changes.

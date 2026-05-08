@@ -1,0 +1,74 @@
+---
+description: Context Navigator — plan-first Markdown workspace index navigation and maintenance. Use for docs folders, Obsidian vaults, decision logs, research notes, and Markdown-heavy workspaces; do not use as the primary source-code navigation strategy.
+globs: ["**/*.md"]
+alwaysApply: false
+---
+
+# Context Navigator Rule
+
+Use this rule when the user asks to navigate, bootstrap, maintain, or validate a Markdown-heavy workspace index system.
+
+## First Gate
+
+If the request will create, update, move, or delete files, first present a concise plan and wait for confirmation. The plan should state:
+
+- mode: Navigate, Bootstrap, Maintain, or Validate
+- workspace scope
+- files or directories to inspect
+- files likely to be created or updated
+- validation or review check
+
+Read-only navigation does not need this extra confirmation.
+
+## Mode Selection
+
+| Mode | Use when | Action |
+|---|---|---|
+| Navigate | Existing indexes can answer the task | Read nearest index, then 1-3 relevant body files |
+| Bootstrap | User asks to organize or make a Markdown workspace AI-readable | Create root map and key `INDEX.md` files after confirmation |
+| Maintain | Existing indexes are stale after durable docs move, grow, or change authority | Update nearest affected index only |
+| Validate | User asks whether indexes are healthy | Check schema, required sections, and local links |
+
+## Trigger Thresholds
+
+Bootstrap only when the workspace is genuinely Markdown-heavy or documentation-routing-heavy. Do not trigger for ordinary source-code work, single-file edits, or vague "repo is messy" comments unless the user wants docs/index organization.
+
+Maintain only when there is a concrete stale route: durable doc added, moved, renamed, archived, deleted, authority changed, child folder grew, or validation failed.
+
+## Index Shape
+
+New or substantially rewritten indexes should include:
+
+```yaml
+---
+index_schema: context-navigator/v1
+updated: YYYY-MM-DD
+scope: short-human-readable-scope
+kind: root | domain | project | docs | decisions | notes | research | archive
+---
+```
+
+Required sections:
+
+- `## Read First`
+- `## Authority Sources`
+- `## Task Routing`
+- `## Maintenance Rules`
+
+Recommended sections:
+
+- `## Overview`
+- `## Directory Layout`
+- `## Current Gaps`
+
+## Reading Discipline
+
+- Start from the smallest relevant `CONTEXT.md`, `INDEX.md`, or established `README.md`.
+- Read 1-3 body files that directly answer the task.
+- Expand one level at a time only when evidence is insufficient.
+- Name read indexes and full files in the answer.
+- Report missing indexes as gaps instead of recursively scanning everything.
+
+## Code Repository Boundary
+
+For code-heavy repositories, prefer native code entry points: README, package manifests, tests, source entry files, public APIs, route definitions, and type definitions. Use Context Navigator only for durable docs, decisions, specs, architecture notes, and runbooks.

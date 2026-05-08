@@ -1,6 +1,13 @@
+---
+index_schema: context-navigator/v1
+updated: 2026-05-08
+scope: apps
+kind: project
+---
+
 # Apps Index
 
-> Updated: 2026-05-07. Toy app inventory for the minimal workspace.
+> Updated: 2026-05-08. Toy app inventory for the minimal workspace.
 
 ## Read First
 
@@ -32,3 +39,9 @@ The workspace currently has one toy app: Tiny CRM.
 ## Current Gaps
 
 - Tiny CRM has no `docs/` folder because the README is enough for this example.
+
+## Maintenance Rules
+
+- Update this index when a toy app is added, archived, or renamed.
+- Add a child docs index only when an app has durable docs beyond its README.
+- Keep app implementation details in the app README or docs.
